@@ -1,0 +1,8 @@
+{
+  "run_id": "example_run_id",
+  "status": "PHYSICS_VALID_NO_REFERENCE",
+  "workflow_mode": "m3_parameterized",
+  "requested_power_W": 60.0,
+  "requested_h_W_m2K": 3000.0,
+  "note": "Sanitized shape-only example; not a validation reference."
+}

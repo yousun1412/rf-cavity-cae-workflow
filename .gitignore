@@ -1,0 +1,41 @@
+# Upstream reference repositories are cloned for local study only.
+_open_source_refs/*
+!_open_source_refs/DEPLOYMENT_NOTES.md
+
+# Local experiment outputs.
+**/outputs/
+**/figures/
+**/*.csv
+**/*.mat
+**/*.xlsx
+**/__pycache__/
+
+# RF-cavity CAE local models, generated evidence, and COMSOL artifacts.
+**/*.mph
+**/*.class
+**/*.status
+**/*.recovery
+**/*.log
+**/.pytest_cache/
+**/comsol.prefs
+**/comsolserver.prefs
+**/prefs/
+**/.comsol/
+**/*.tmp
+**/*.lock
+**/.venv/
+**/.env
+
+/08_rf_cavity_cae_multiphysics/models/
+/08_rf_cavity_cae_multiphysics/results/
+/08_rf_cavity_cae_multiphysics/reports/
+/08_rf_cavity_cae_multiphysics/figures/
+/08_rf_cavity_cae_multiphysics/cae_workflow/runs/
+/08_rf_cavity_cae_multiphysics/cae_workflow/configs/runs/
+/08_rf_cavity_cae_multiphysics/cae_workflow/configs/gui_cases/
+/08_rf_cavity_cae_multiphysics/cae_workflow/gui_jobs/
+/08_rf_cavity_cae_multiphysics/cae_workflow/registry/*.sqlite
+/08_rf_cavity_cae_multiphysics/cae_workflow/reference_validation.json
+/08_rf_cavity_cae_multiphysics/cae_workflow/*launcher*.log
+/08_rf_cavity_cae_multiphysics/cae_workflow/m1_*.log
+/08_rf_cavity_cae_multiphysics/cae_workflow/m3_*.log

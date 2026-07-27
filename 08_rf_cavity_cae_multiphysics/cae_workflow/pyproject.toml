@@ -1,0 +1,20 @@
+[project]
+name = "rf-cavity-cae-workflow"
+version = "0.1.0"
+description = "Automation and regression validation for the Phase38 RF cavity multiphysics baseline."
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.8,<3",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7,<9"]
+gui = ["streamlit>=1.37,<2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "comsol_smoke: requires a local COMSOL installation",
+  "comsol_full: runs the complete Phase38 baseline",
+]

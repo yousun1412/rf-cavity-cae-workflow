@@ -1,0 +1,45 @@
+schema_version: "1.0"
+workflow_mode: m3_parameterized
+name: m3_power_low_20w_h2000
+
+project_root: ../..
+run_root: ../runs
+
+source:
+  java: tools/phase38/ComsolPhase38P13A2Fixed40WOuterLoop.java
+  cold_rf_model: models/phase38_p7r1_zero_customfine_ibc.mph
+  thermal_structural_model: models/phase38_p5r1_native_ibc_40w_structural.mph
+  reference_iteration_csv: results/phase38_p13a2_iteration_status.csv
+  reference_mapping_csv: results/phase38_p13a2_loss_mapping_audit.csv
+  reference_qsh_csv: results/phase38_p13a2_qsh_audit.csv
+  parameterized_template: cae_workflow/templates/ComsolPhase38M3ParameterizedOuterLoop.java.tpl
+
+parameters:
+  total_power: "20[W]"
+  convection_coefficient: "2000[W/(m^2*K)]"
+  contour_points: 27
+  max_outer_iterations: 5
+
+execution:
+  comsol_bin: "comsol/bin"
+  timeout_minutes: 120
+
+validation:
+  mode_correlation_min: 0.99
+  thermal_balance_error_max: 1.0e-9
+  loss_fraction_l1_change_max: 1.0e-3
+  relative_temperature_change_max: 1.0e-3
+  relative_displacement_change_max: 1.0e-3
+  frequency_change_hz_max: 1.0
+  required_consecutive_passes: 2
+
+regression:
+  max_delta_temperature:
+    reference: "0.14619573180039[K]"
+    absolute_tolerance: "0.005[K]"
+  max_displacement:
+    reference: "0.223504251534104[um]"
+    absolute_tolerance: "0.010[um]"
+  detuning:
+    reference: "-4.205060938835144[kHz]"
+    absolute_tolerance: "0.100[kHz]"

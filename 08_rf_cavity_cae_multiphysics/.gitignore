@@ -1,0 +1,8 @@
+references/open_source/
+models/comsol/*.mph
+models/ansys/
+models/cst/
+results/raw/
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,6 @@
+{
+  "physics_passed": true,
+  "regression_available": false,
+  "regression_passed": null,
+  "status_interpretation": "Physics checks passed; no internal regression reference is available."
+}

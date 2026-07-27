@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "status": "audit_only_no_parameterized_solves",
+  "parameters": [
+    {
+      "name": "total_power",
+      "external_unit": "W",
+      "internal_standard_unit": "W",
+      "baseline": "40[W]",
+      "first_planned_range": {"minimum": "20[W]", "maximum": "80[W]"},
+      "injection": {
+        "workspace_java_method": "thermal(double[] fr, int it)",
+        "physical_expression": "pw = total_power_W * fr[RF[i]]; q0 = pw / A[i]",
+        "frozen_source_location": "tools/phase38/ComsolPhase38P13A2Fixed40WOuterLoop.java: thermal()"
+      },
+      "affected_stages": ["segmented heat source", "thermal solve", "structural solve", "27-point contour", "hot RF replay", "native-Qsh outer loop"],
+      "required_checks": ["fraction sum = 1", "mapped power sum = total_power_W", "PIN/POUT relative error <= 1e-9", "zero-temperature structural smoke", "finite nonzero Qsh", "mode correlation >= 0.99", "outer-loop convergence"],
+      "invalid_input": "Reject non-quantity input, values outside 20-80 W for the first planned range, and non-finite/non-positive values before creating a run.",
+      "evidence": ["P13A2 thermal() uses 40*fr[RF[i]] and q0=pw/A[i]", "P13A2 qread() normalizes Qsh by its total before thermal mapping"]
+    },
+    {
+      "name": "equivalent_convection_coefficient",
+      "external_unit": "W/(m^2*K)",
+      "internal_standard_unit": "W/(m^2*K)",
+      "baseline": "2000[W/(m^2*K)]",
+      "first_planned_range": {"minimum": "1000[W/(m^2*K)]", "maximum": "4000[W/(m^2*K)]"},
+      "injection": {
+        "model_parameter": "hconv",
+        "physics_interface": "comp1/ht (HeatTransfer)",
+        "feature_tag": "conv",
+        "feature_type": "HeatFluxBoundary",
+        "feature_properties": {"HeatFluxType": "ConvectiveHeatFlux", "h": "hconv", "Text": "T_ext"},
+        "workspace_java_statement": "m.param().set(\"hconv\", value + \"[W/(m^2*K)]\") before stdht.run()"
+      },
+      "affected_stages": ["thermal solve", "structural solve", "27-point contour", "hot RF replay", "native-Qsh outer loop"],
+      "required_checks": ["conv remains active", "conv selection equals audited outer boundaries", "PIN/POUT relative error <= 1e-9", "zero-temperature structural smoke", "mode correlation >= 0.99", "outer-loop convergence"],
+      "invalid_input": "Reject non-quantity input, values outside 1000-4000 W/(m^2*K) for the first planned range, and non-finite/non-positive values before creating a run.",
+      "evidence": ["M3ReadOnlyThermalFeatureAudit COMSOL 6.4 batch log", "ComsolPhase38P8AThermalStructuralSensitivity.java sets hconv before stdht.run()"]
+    }
+  ],
+  "scope_note": "The listed ranges are planned scan bounds only; they are not real-device operating ranges."
+}

@@ -1,0 +1,12 @@
+# Illustrative template only: replace the local model and execution paths before use.
+schema_version: "1.0"
+name: example_single_case
+workflow_mode: m3_parameterized
+parameters:
+  total_power: "40[W]"
+  convection_coefficient: "2000[W/(m^2*K)]"
+execution:
+  comsol_bin: "<set-via-CAE_COMSOL_BIN-or-local-config>"
+models:
+  cold_rf_model: "<local-path-to-cold-rf-model.mph>"
+  thermal_structural_model: "<local-path-to-thermal-structural-model.mph>"
