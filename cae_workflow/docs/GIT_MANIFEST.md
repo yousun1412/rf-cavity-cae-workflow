@@ -13,7 +13,7 @@
 
 | Category | Reason | Local preservation location |
 | --- | --- | --- |
-| COMSOL MPH models | Large, proprietary/runtime-dependent model assets | `08_rf_cavity_cae_multiphysics/models/` |
+| COMSOL MPH models | Large, proprietary/runtime-dependent model assets | `models/` |
 | Formal and diagnostic runs, raw CSV, solver logs | Immutable local calculation evidence; may contain machine paths | `cae_workflow/runs/`, `cae_workflow/configs/runs/` |
 | GUI job metadata and generated GUI configs | Local operational state | `cae_workflow/gui_jobs/`, `cae_workflow/configs/gui_cases/` |
 | SQLite registry | Rebuildable derived cache | `cae_workflow/registry/` |
