@@ -13,15 +13,29 @@
 
 ## 五分钟启动
 
+### 公开快照快速检查（无需 COMSOL、MPH 或 runs）
+
 在本目录中执行：
 
 ```powershell
-python -m pip install -e ".[gui]"
-python .\cae.py validate .\configs\baseline_40w.yaml
+python -m pip install -e ".[gui,test]"
+python -m pytest -q
+python -m compileall -q .\src .\gui .\tests .\cae.py
 python -m streamlit run .\gui\app.py --server.address 127.0.0.1
 ```
 
 浏览器打开 <http://127.0.0.1:8501>。也可使用 `./Start-GUI.ps1 -Python <你的python解释器>`。GUI 只绑定本机，且首次页面加载不会检查许可证或求解模型。
+
+### 接入本地模型后复现真实计算
+
+公开 YAML 保留了模型与参考结果的相对位置接口，但 Git 快照不提供 MPH 和参考 CSV。补齐这些本地资产、COMSOL 和许可证后，才执行：
+
+```powershell
+python .\cae.py validate .\configs\baseline_40w.yaml
+python .\cae.py check-reference .\configs\baseline_40w.yaml
+```
+
+在未补充 MPH 和参考 CSV 的纯净公开快照中，`validate` 返回 `INVALID` 是预期行为，不表示 Python 包或 GUI 安装失败。
 
 ## 架构
 

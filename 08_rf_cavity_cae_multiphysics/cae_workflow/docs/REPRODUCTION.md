@@ -11,9 +11,22 @@ python .\cae.py doctor --project-config .\configs\baseline_40w.yaml --json
 
 `doctor` confirms only executable discovery and version. It does not check a license or solve a model.
 
+## Code-level reproduction from the public snapshot
+
+The public snapshot is intentionally usable without COMSOL, MPH, formal runs, or raw result CSVs:
+
+```powershell
+python -m pip install -e ".[gui,test]"
+python -m pytest -q
+python -m compileall -q .\src .\gui .\tests .\cae.py
+python -m streamlit run .\gui\app.py --server.address 127.0.0.1
+```
+
+These commands check package behavior and the local GUI shell only. They do not reproduce a numerical solve.
+
 ## Verified baseline reproduction
 
-Use the local `configs/m3_baseline_40w_h2000.yaml` together with the required local frozen models and Java sources. First inspect its identity and references:
+Use the local `configs/m3_baseline_40w_h2000.yaml` together with the required local frozen models, reference CSVs and Java sources. First inspect its identity and references:
 
 ```powershell
 python .\cae.py validate .\configs\m3_baseline_40w_h2000.yaml
@@ -21,6 +34,8 @@ python .\cae.py check-reference .\configs\baseline_40w.yaml
 ```
 
 Run only when no identical completed evidence exists. The workflow creates a new independent run directory and records all inputs, logs, checks and reports. Never edit historical run evidence to make it pass.
+
+Without the required local MPH and reference CSV assets, these `validate` and `check-reference` commands return `INVALID` by design. A parseable public YAML is an interface template, not a self-contained COMSOL case.
 
 ## New single condition
 
