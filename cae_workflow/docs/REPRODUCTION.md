@@ -52,3 +52,13 @@ You can run Python tests, inspect existing runs, generate reports, locate eviden
 ## Files not distributed
 
 Real MPH models, generated run folders, solver logs, raw CSV outputs, local COMSOL preferences, licenses, executable paths and SQLite indexes remain local. See [OPEN_SOURCE_BOUNDARY](OPEN_SOURCE_BOUNDARY.md).
+# Public R7-water fixture smoke
+
+The fixture has no COMSOL dependency:
+
+```powershell
+python -m pytest -q tests/test_r7_water_public.py
+python -c "from pathlib import Path; import yaml; from cae_workflow.r7_water import plan; p=Path('examples/r7_kw_water'); print(plan(yaml.safe_load((p/'r7_kw_water_fixture.yaml').read_text())['cases'],p/'r5a_fixture.csv',p/'r5c_fixture.csv'))"
+```
+
+It only validates orchestration contracts. A real solve requires user-supplied licensed COMSOL, lawful models and model-specific Java operations.

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .config import WorkflowConfig
 from .hashing import sha256_file, sha256_json
+from .identity import portable_config_identity
 from .reference import ValidationSummary, validate_baseline_outputs
 from .run_query import RunRecord, find_accepted_duplicate
 from .state import RunState, RunStatus, new_run_state
@@ -34,10 +35,7 @@ def _run_id(name: str, config_hash: str) -> str:
 
 
 def _config_identity(config: WorkflowConfig) -> dict:
-    return config.model_dump(
-        mode="json",
-        exclude={"config_path", "project_root", "run_root"},
-    )
+    return portable_config_identity(config)
 
 
 def source_hashes(config: WorkflowConfig) -> dict[str, str]:
@@ -62,6 +60,7 @@ def create_run(config: WorkflowConfig, force: bool = False) -> tuple[Path, RunSt
         paths.run_root,
         config_hash,
         frozen_source_hashes,
+        _config_identity(config),
     )
     if duplicate and not force:
         raise DuplicateRunError(duplicate)

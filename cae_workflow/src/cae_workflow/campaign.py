@@ -70,7 +70,7 @@ def _case_record(
     config: WorkflowConfig = load_config(config_path)
     config_hash = sha256_json(_config_identity(config))
     frozen = source_hashes(config)
-    matched = find_accepted_duplicate(config.resolve_paths().run_root, config_hash, frozen)
+    matched = find_accepted_duplicate(config.resolve_paths().run_root, config_hash, frozen, _config_identity(config))
     record = {
         "case_id": case_id,
         "config_path": config_display,
