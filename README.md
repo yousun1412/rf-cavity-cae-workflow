@@ -34,6 +34,8 @@ These commands verify the public Python package and GUI shell. Reproducing a num
 - [Reproduction guide](cae_workflow/docs/REPRODUCTION.md)
 - [Open-source boundary](cae_workflow/docs/OPEN_SOURCE_BOUNDARY.md)
 - [Project closeout](cae_workflow/docs/PROJECT_CLOSEOUT.md)
+- [R7 water adapter boundary](cae_workflow/docs/R7_WATER_ADAPTER.md)
+- [Reusable-workflow extension guide](cae_workflow/docs/ADDING_A_WORKFLOW.md)
 
 ## Result language
 

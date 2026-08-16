@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .state import RunState, RunStatus, load_state
+from .identity import identity_from_resolved_config
 
 
 class RunLookupError(ValueError):
@@ -50,15 +51,18 @@ def find_accepted_duplicate(
     run_root: Path,
     config_hash: str,
     source_hashes: dict[str, str],
+    config_identity: dict | None = None,
 ) -> RunRecord | None:
     for record in list_runs(run_root):
-        if (
-            record.state.status in {
-                RunStatus.ACCEPTED,
-                RunStatus.PHYSICS_VALID_NO_REFERENCE,
-            }
-            and record.state.config_hash == config_hash
-            and record.state.source_hashes == source_hashes
-        ):
+        if record.state.status not in {RunStatus.ACCEPTED, RunStatus.PHYSICS_VALID_NO_REFERENCE}:
+            continue
+        if record.state.source_hashes != source_hashes:
+            continue
+        if record.state.config_hash == config_hash:
+            return record
+        # Legacy evidence may contain an absolute COMSOL executable or Windows
+        # separators. Match the immutable resolved snapshot only after every
+        # frozen source hash already matched; never rewrite old evidence.
+        if config_identity is not None and identity_from_resolved_config(record.run_dir) == config_identity:
             return record
     return None

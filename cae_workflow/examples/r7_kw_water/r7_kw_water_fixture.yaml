@@ -1,0 +1,12 @@
+adapter: r7_kw_water
+cases:
+  - case_id: nominal_26080_u111
+    power_W: 26080.30128516060
+    inlet_velocity_m_s: 1.11
+    hot_rf_recalculation: true
+    note: "Public fixture only; not a real solve request."
+  - case_id: boundary_32000_u080
+    power_W: 32000.0
+    inlet_velocity_m_s: 0.80
+    hot_rf_recalculation: true
+    note: "Public fixture only; requires user-supplied MPH for a real solve."

@@ -141,7 +141,7 @@ def config_preflight(config_relative_path: str, workflow_root: Path) -> ConfigPr
     config = load_config(config_path)
     config_hash = sha256_json(_config_identity(config))
     hashes = source_hashes(config)
-    duplicate = find_accepted_duplicate(config.resolve_paths().run_root, config_hash, hashes)
+    duplicate = find_accepted_duplicate(config.resolve_paths().run_root, config_hash, hashes, _config_identity(config))
     return ConfigPreflight(
         config_relative_path=config_path.relative_to(workflow_root.resolve()).as_posix(),
         config=config,
